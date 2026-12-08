@@ -1,3 +1,9 @@
+-- Rules
+* if something is done, it is marked with (DONE)
+* cannot go to the next task, until the previous one is marked with (DONE)
+
+----------
+
 Make a GitHub repository for it that uses GIT
 
 Make an inventory that holds everything the user has.
