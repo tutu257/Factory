@@ -4,7 +4,7 @@
 
 ----------
 
-Make a GitHub repository for it that uses GIT
+Make a GitHub repository for it that uses GIT (DONE)
 
 Make an inventory that holds everything the user has.
 
