@@ -1,0 +1,12 @@
+Make a GitHub repository for it that uses GIT
+
+Make an inventory that holds everything the user has.
+
+* Finish factoryBuilder function, that takes all the data from the new Factory(), and build's it's card in the HTML.
+
+ - It has buttons for whatever properties the factory has, like fuel, input, output.
+  - When you click that button, it reads every property of the factory. If a property is declared with "", it should just ignore it.
+   - A card shows up that display's every option of fuel, input, or whatever it is this factory uses.
+    - Then you can click to add it.
+
+Make a runFactoryBtn, that points to the factory it's in, and calls for the runFactory function. Also finish the runFactory function, that asks for everything "inside the factory", and checks if it runs or no.
