@@ -7,18 +7,40 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="menu">
-      <div class="itemHolder">Iron Ore</div>
-      <div class="itemHolder">Pig Iron</div>
-      <div class="itemHolder">Coke</div>
+    <div class="inv">
+      <h2 class="h2text">Inventory</h2>
+      <div class="itemHolder">
+        <button class="itemBtn">Iron Ore</button>
+        <p class="text2">0</p>
+      </div>
+      <div class="itemHolder">
+        <button class="itemBtn">Pig Iron</button>
+        <p class="text2">0</p>
+      </div>
+      <div class="itemHolder">
+        <button class="itemBtn">Coke</button>
+        <p class="text2">0</p>
+      </div>
     </div>
     <div class="factoryHolder">
       <h2 class="h2text">Smelter</h2>
       <div class="factoryInside">
-        <button class="itemHolder">Coal</button>
-        <button class="itemHolder">Iron</button>
+        <div class="itemHolder">
+          <p class="text3">Input</p>
+          <button class="itemBtn2">Iron</button>
+          <p class="text2">0</p>
+        </div>
+        <div class="itemHolder">
+          <p class="text3">Fuel</p>
+          <button class="itemBtn2">Coal</button>
+          <p class="text2">0</p>
+        </div>
         <p class="text1">>>>>></p>
-        <button class="itemHolder">Steel</button>
+        <div class="itemHolder">
+          <p class="text3">Output</p>
+          <button class="itemBtn2">Steel</button>
+          <p class="text2">0</p>
+        </div>
       </div>
     </div>
     <script src="script.js"></script>
