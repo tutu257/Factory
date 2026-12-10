@@ -1,0 +1,60 @@
+.factoryHolder {
+  display: flex;
+  flex-direction: column;
+  border: 0.5rem solid;
+  border-color: rgb(146, 146, 146);
+  outline: solid 0.25rem rgb(133, 133, 133);
+  width: fit-content;
+  background-color: #a8a8a8;
+  padding: 20px;
+}
+
+.h2text {
+  font-size: 3.5rem;
+  color: white;
+  font-family: monospace;
+  font-weight: bold;
+  padding-left: 10px;
+  margin: 0;
+  text-align: start;
+  background: -webkit-linear-gradient(#7e7e7e, #ffffff, #3a3a3a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px rgb(66, 66, 66);
+}
+
+.factoryInside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  padding: 10px;
+}
+
+.itemHolder {
+  color: #4d4d4d;
+  background-color: #d4d4d4;
+  width: 100px;
+  height: 100px;
+  margin-right: 10px;
+  font-size: 2rem;
+  border: 0.2rem solid rgb(66, 66, 66);
+  border-radius: 20%;
+}
+
+.text1 {
+  margin-right: 10px;
+  font-size: 2rem;
+  font-weight: bold;
+  background: -webkit-linear-gradient(#fbff00, #db8f00, #ffe600);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgb(177, 94, 0);
+  height: 30px;
+  text-align: center;
+  line-height: normal;
+  padding: 5px;
+  overflow: hidden;
+}
