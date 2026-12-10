@@ -1,32 +1,38 @@
 const itemProperties = ["isSmeltable", "isFuel"];
 const factoryItemBtn = document.querySelectorAll(".itemBtn2");
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
+const mainInv = document.querySelector(".inv");
 
 class Item {
-  constructor() {
-    this.name;
-    this.quantity;
-    this.isSmeltable;
-    this.isFuel;
+  constructor(name, quantity, isSmeltable, isFuel) {
+    this.name = name;
+    this.quantity = quantity;
+    this.isSmeltable = isSmeltable;
+    this.isFuel = isFuel;
   }
 }
 
 const items = {
-  IronOre: new Item("IronOre", "0", "True", "False"),
-  PigIron: new Item("PigIron", "0", "True", "False"),
+  IronOre: new Item("Iron Ore", "0", "True", "False"),
+  PigIron: new Item("Pig Iron", "0", "True", "False"),
   Coke: new Item("Coke", "0", "False", "True"),
 };
 
+let playerInv = {
+  PersonalIronOre: { ...items.IronOre },
+  PersonalPigIron: { ...items.PigIron },
+};
+
 class Factory {
-  constructor() {
+  constructor(name, fuel, inputProperty, input, output, requiredFuel, ratio) {
     //If the factory doesn't have an specific property, just declare with ""
-    this.name;
-    this.fuel;
-    this.inputProperty; //For example, takes only isSmeltable items for input
-    this.input;
-    this.output;
-    this.requiredFuel; //If theres an input of 4 IronOres(input), and it needs 1 Coke(fuel), then "1/4" requiredFuel
-    this.ratio; //Input to output ratio. If 4 IronOres(input), and it outputs 1 PigIron(output), then "4/1" ratio
+    this.name = name;
+    this.fuel = fuel;
+    this.inputProperty = inputProperty; //For example, takes only isSmeltable items for input
+    this.input = input;
+    this.output = output;
+    this.requiredFuel = requiredFuel; //If theres an input of 4 IronOres(input), and it needs 1 Coke(fuel), then "1/4" requiredFuel
+    this.ratio = ratio; //Input to output ratio. If 4 IronOres(input), and it outputs 1 PigIron(output), then "4/1" ratio
   }
 }
 
@@ -50,37 +56,39 @@ factoryItemBtn.forEach((btn) => {
 });
 
 function popupInventoy(btn) {
+  let invSetup = "";
+
   try {
     let popInvChild = btn.parentElement.querySelector(".popupInv");
     popInvChild.remove();
     return;
   } catch (error) {
-    console.log("Not Found2");
+    console.log("");
   }
 
   try {
     let popupInv = document.querySelector(".popupInv");
     popupInv.remove();
   } catch (error) {
-    console.log("Not Found");
+    console.log("");
+  }
+  for (let [, data] of Object.entries(playerInv)) {
+    if (data.quantity === "0") {
+      continue;
+    }
+    invSetup += `<div class="itemHolder">
+          <button class="itemBtn">${data.name}</button>
+          <p class="text2">${data.quantity}</p>
+        </div>`;
   }
 
   btn.insertAdjacentHTML(
     "beforeBegin",
     `<div class="popupInv">
-            <h2 class="h2text">Inventory</h2>
-            <div class="itemHolder">
-              <button class="itemBtn">Iron Ore</button>
-              <p class="text2">0</p>
-            </div>
-            <div class="itemHolder">
-              <button class="itemBtn">Pig Iron</button>
-              <p class="text2">0</p>
-            </div>
-            <div class="itemHolder">
-              <button class="itemBtn">Coke</button>
-              <p class="text2">0</p>
-            </div>
-  </div>`,
+    <h2 class="h2text">Inventory</h2>
+    <div class="invElements">
+      ${invSetup}
+      </div>
+    </div>`,
   );
 }

@@ -19,6 +19,8 @@ body {
   z-index: 20;
   left: 75px;
   border: 0.8rem solid;
+  height: 200px;
+  overflow-y: auto;
   border-color: rgb(146, 146, 146);
   outline: solid 0.4rem rgb(133, 133, 133);
   width: fit-content;
@@ -26,6 +28,11 @@ body {
   min-width: 400px;
   padding: 20px;
   margin: 20px;
+}
+
+.invElements {
+  display: flex;
+  flex-direction: row;
 }
 
 .factoryHolder {
