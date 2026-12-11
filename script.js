@@ -74,6 +74,8 @@ function inventoryPopup(btn) {
   if (removeExistingInventoryPopups(btn)) return;
 
   displayInv(btn);
+  if (checkExistingInventoryPopups()) ListenersOn = false;
+  toggleListeners();
 }
 
 function removeExistingInventoryPopups(btn) {
@@ -112,14 +114,13 @@ function displayInv(btn) {
   );
 }
 
-function checkExistingInventoryPopups(btn) {
-  const popInvChild = btn.parentElement.querySelector(".popupInv");
+function checkExistingInventoryPopups() {
+  const popupInv = document.querySelector(".popupInv");
 
-  if (popInvChild) {
+  if (popupInv) {
     return true;
   }
 
-  document.querySelector(".popupInv");
   return false;
 }
 
