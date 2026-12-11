@@ -49,46 +49,108 @@ function runFactory(data) {
   data;
 }
 
+let isHovering = false;
+let ListenersOn = true;
+
 factoryItemBtn.forEach((btn) => {
   btn.addEventListener("click", function (e) {
-    popupInventoy(btn);
+    inventoryPopup(btn);
   });
 });
 
-function popupInventoy(btn) {
-  let invSetup = "";
+function inventoryPopup(btn) {
+  if (!ListenersOn) {
+    ListenersOn = true;
+    isHovering = false;
+    toggleListeners();
+  }
 
-  try {
-    let popInvChild = btn.parentElement.querySelector(".popupInv");
-    popInvChild.remove();
+  if (isHovering) {
+    ListenersOn = false;
+    toggleListeners();
     return;
-  } catch (error) {
-    console.log("");
   }
 
-  try {
-    let popupInv = document.querySelector(".popupInv");
-    popupInv.remove();
-  } catch (error) {
-    console.log("");
+  if (removeExistingInventoryPopups(btn)) return;
+
+  displayInv(btn);
+}
+
+function removeExistingInventoryPopups(btn) {
+  const popInvChild = btn.parentElement.querySelector(".popupInv");
+
+  if (popInvChild) {
+    popInvChild.remove();
+    return true;
   }
-  for (let [, data] of Object.entries(playerInv)) {
+
+  document.querySelector(".popupInv")?.remove();
+  return false;
+}
+
+function displayInv(btn) {
+  let invSetup = "";
+  for (const data of Object.values(playerInv)) {
     if (data.quantity === "0") {
       continue;
     }
+
     invSetup += `<div class="itemHolder">
-          <button class="itemBtn">${data.name}</button>
-          <p class="text2">${data.quantity}</p>
-        </div>`;
+      <button class="itemBtn">${data.name}</button>
+      <p class="text2">${data.quantity}</p>
+    </div>`;
   }
 
   btn.insertAdjacentHTML(
     "beforeBegin",
     `<div class="popupInv">
-    <h2 class="h2text">Inventory</h2>
-    <div class="invElements">
-      ${invSetup}
+      <h2 class="h2text">Inventory</h2>
+      <div class="invElements">
+        ${invSetup}
       </div>
     </div>`,
   );
 }
+
+function checkExistingInventoryPopups(btn) {
+  const popInvChild = btn.parentElement.querySelector(".popupInv");
+
+  if (popInvChild) {
+    return true;
+  }
+
+  document.querySelector(".popupInv");
+  return false;
+}
+
+function toggleListeners() {
+  factoryItemBtn.forEach((btn) => {
+    if (ListenersOn) {
+      btn.addEventListener("mouseover", mouseOver);
+      btn.addEventListener("mouseout", mouseOut);
+    } else {
+      btn.removeEventListener("mouseover", mouseOver);
+      btn.removeEventListener("mouseout", mouseOut);
+    }
+  });
+}
+
+function mouseOver(btn) {
+  hoverInvDisplay(btn);
+  isHovering = true;
+}
+
+function mouseOut(e) {
+  let btn = e.currentTarget;
+
+  removeExistingInventoryPopups(btn);
+  isHovering = false;
+}
+
+function hoverInvDisplay(e) {
+  let btn = e.currentTarget;
+
+  displayInv(btn);
+}
+
+toggleListeners();
