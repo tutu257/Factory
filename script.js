@@ -13,9 +13,9 @@ class Item {
 }
 
 const items = {
-  IronOre: new Item("Iron Ore", "0", "True", "False"),
-  PigIron: new Item("Pig Iron", "0", "True", "False"),
-  Coke: new Item("Coke", "0", "False", "True"),
+  IronOre: new Item("Iron Ore", 0, true, false),
+  PigIron: new Item("Pig Iron", 0, true, false),
+  Coke: new Item("Coke", 0, false, true),
 };
 
 let playerInv = {
@@ -24,15 +24,22 @@ let playerInv = {
 };
 
 class Factory {
-  constructor(name, fuel, inputProperty, input, output, requiredFuel, ratio) {
-    //If the factory doesn't have an specific property, just declare with ""
+  constructor(
+    name,
+    fuel = "",
+    inputProperty = "",
+    input = "",
+    output = "",
+    requiredFuel = "",
+    ratio = "",
+  ) {
     this.name = name;
     this.fuel = fuel;
-    this.inputProperty = inputProperty; //For example, takes only isSmeltable items for input
+    this.inputProperty = inputProperty;
     this.input = input;
     this.output = output;
-    this.requiredFuel = requiredFuel; //If theres an input of 4 IronOres(input), and it needs 1 Coke(fuel), then "1/4" requiredFuel
-    this.ratio = ratio; //Input to output ratio. If 4 IronOres(input), and it outputs 1 PigIron(output), then "4/1" ratio
+    this.requiredFuel = requiredFuel;
+    this.ratio = ratio;
   }
 }
 
@@ -41,41 +48,48 @@ const factories = {
   BOF: new Factory("BOF", "Oxygen", "", "PigIron", "Steel", "1/1", "1/0.94"),
 };
 
-function factoryBuilder() {
-  factories.forEach((element) => {});
-}
+function factoryBuilder() {}
 
 function runFactory(data) {
   data;
 }
 
-let isHovering = false;
-let ListenersOn = true;
+// =====================================
+// INVENTORY POPUP EVENT SYSTEM
+// =====================================
+
+let popupTimeout;
+let activePopupBtn = null;
+let isPopupPinned = false;
 
 factoryItemBtn.forEach((btn) => {
-  btn.addEventListener("click", function (e) {
+  btn.addEventListener("click", () => {
     inventoryPopup(btn);
   });
+
+  btn.addEventListener("mouseenter", mouseOverBtn);
+  btn.addEventListener("mouseleave", mouseOutBtn);
 });
 
 function inventoryPopup(btn) {
-  if (!ListenersOn) {
-    ListenersOn = true;
-    isHovering = false;
-    toggleListeners();
-  }
+  clearTimeout(popupTimeout);
 
-  if (isHovering) {
-    ListenersOn = false;
-    toggleListeners();
+  // Clicking the same button closes its pinned popup
+  if (activePopupBtn === btn && isPopupPinned) {
+    document.querySelector(".popupInv")?.remove();
+
+    activePopupBtn = null;
+    isPopupPinned = false;
     return;
   }
 
-  if (removeExistingInventoryPopups(btn)) return;
+  // Remove any previously displayed popup
+  document.querySelector(".popupInv")?.remove();
+
+  activePopupBtn = btn;
+  isPopupPinned = true;
 
   displayInv(btn);
-  if (checkExistingInventoryPopups()) ListenersOn = false;
-  toggleListeners();
 }
 
 function removeExistingInventoryPopups(btn) {
@@ -92,8 +106,9 @@ function removeExistingInventoryPopups(btn) {
 
 function displayInv(btn) {
   let invSetup = "";
+
   for (const data of Object.values(playerInv)) {
-    if (data.quantity === "0") {
+    if (data.quantity === 0) {
       continue;
     }
 
@@ -114,44 +129,42 @@ function displayInv(btn) {
   );
 }
 
-function checkExistingInventoryPopups() {
-  const popupInv = document.querySelector(".popupInv");
+// =====================================
+// HOVER EVENTS
+// =====================================
 
-  if (popupInv) {
-    return true;
-  }
+function mouseOverBtn(e) {
+  const btn = e.currentTarget;
 
-  return false;
-}
+  clearTimeout(popupTimeout);
 
-function toggleListeners() {
-  factoryItemBtn.forEach((btn) => {
-    if (ListenersOn) {
-      btn.addEventListener("mouseover", mouseOver);
-      btn.addEventListener("mouseout", mouseOut);
-    } else {
-      btn.removeEventListener("mouseover", mouseOver);
-      btn.removeEventListener("mouseout", mouseOut);
-    }
-  });
-}
+  // Don't replace a popup opened by clicking
+  if (isPopupPinned) return;
 
-function mouseOver(btn) {
-  hoverInvDisplay(btn);
-  isHovering = true;
-}
+  // Don't recreate an existing popup for this button
+  if (activePopupBtn === btn) return;
 
-function mouseOut(e) {
-  let btn = e.currentTarget;
+  document.querySelector(".popupInv")?.remove();
 
-  removeExistingInventoryPopups(btn);
-  isHovering = false;
-}
-
-function hoverInvDisplay(e) {
-  let btn = e.currentTarget;
-
+  activePopupBtn = btn;
   displayInv(btn);
 }
 
-toggleListeners();
+function mouseOutBtn(e) {
+  clearTimeout(popupTimeout);
+
+  popupTimeout = setTimeout(() => {
+    const popup = document.querySelector(".popupInv");
+
+    // Keep clicked popups open
+    if (isPopupPinned) return;
+
+    // Keep popup if cursor is hovering over it
+    if (popup?.matches(":hover")) return;
+
+    // Remove popup when cursor leaves both elements
+    popup?.remove();
+
+    activePopupBtn = null;
+  }, 50);
+}

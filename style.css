@@ -15,9 +15,9 @@ body {
 
 .popupInv {
   position: absolute;
-  top: 90px;
-  z-index: 20;
-  left: 75px;
+  top: 70px;
+  z-index: 3;
+  left: 60px;
   border: 0.8rem solid;
   height: 200px;
   overflow-y: auto;
@@ -158,4 +158,11 @@ body {
 
 .itemHolder {
   position: relative;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
 }
