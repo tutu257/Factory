@@ -21,14 +21,18 @@ const items = {
 let playerInv = {
   PersonalIronOre: { ...items.IronOre },
   PersonalPigIron: { ...items.PigIron },
+  PersonalCoke: { ...items.Coke },
 };
+
+playerInv.PersonalIronOre.quantity = 20;
+playerInv.PersonalCoke.quantity = 20;
 
 class Factory {
   constructor(name, fuel, inputProperty, input, output, requiredFuel, ratio) {
     //If the factory doesn't have an specific property, just declare with ""
     this.name = name;
     this.fuel = fuel;
-    this.inputProperty = inputProperty; //For example, takes only isSmeltable items for input
+    this.inputProperty = inputProperty;
     this.input = input;
     this.output = output;
     this.requiredFuel = requiredFuel; //If theres an input of 4 IronOres(input), and it needs 1 Coke(fuel), then "1/4" requiredFuel
@@ -36,18 +40,39 @@ class Factory {
   }
 }
 
+let factoryNumberTag = 0;
+
 const factories = {
   BlastFurnace: new Factory("BlastFurnace", "Coke", "isSmeltable"),
   BOF: new Factory("BOF", "Oxygen", "", "PigIron", "Steel", "1/1", "1/0.94"),
 };
 
-function factoryBuilder() {
-  factories.forEach((element) => {});
+function renderFactory(factory) {
+  let test = "";
+
+  for (const [key, value] of Object.entries(factory)) {
+    if (key === "name" && value !== "") {
+      test += `<h2 class="h2text">${value}</h2>`;
+      continue;
+    }
+    if (key === "input" && value !== "") {
+      test += `<div class="itemHolder">
+          <p class="text3">Input</p>
+          <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
+          <p class="text2">0</p>
+        </div>`;
+      continue;
+    }
+  }
+  factoryNumberTag++;
 }
 
-function runFactory(data) {
-  data;
+function runFactory() {
+  for (const data of Object.values(playerInv)) {
+  }
 }
+
+function addItemsToFactory() {}
 
 let isHovering = false;
 let ListenersOn = true;
@@ -112,6 +137,11 @@ function displayInv(btn) {
       </div>
     </div>`,
   );
+
+  if (!ListenersOn) {
+    if (checkExistingInventoryPopups()) {
+    }
+  }
 }
 
 function checkExistingInventoryPopups() {
