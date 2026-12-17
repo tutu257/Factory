@@ -1,7 +1,7 @@
 const itemProperties = ["isSmeltable", "isFuel"];
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
 const mainInv = document.querySelector(".inv");
-const factoryHolder = document.querySelector(".factoryHolder");
+const factoriesHolder = document.querySelector(".factories");
 
 class Item {
   constructor(name, quantity, isSmeltable, isFuel) {
@@ -90,16 +90,25 @@ function renderFactory(factory) {
     }
   }
 
-  factoryHolder.insertAdjacentHTML(
+  factoriesHolder.insertAdjacentHTML(
     "afterbegin",
-    `${topTitle}
+    `    <div class="factoryHolder">
+    ${topTitle}
      <div class="factoryInside">
      ${test}
+    </div>
     </div>`,
   );
 
-  factoryNumberTag++;
   btnsEventListeners();
+  factoryNumberTag++;
+}
+
+function checkForLocalBtns() {
+  const btns = document.querySelectorAll(
+    `[class~="${factoryNumberTag}"].itemBtn2`
+  );
+  return btns;
 }
 
 function checkForBtns() {
@@ -108,7 +117,7 @@ function checkForBtns() {
 }
 
 function btnsEventListeners() {
-  checkForBtns().forEach((btn) => {
+  checkForLocalBtns().forEach((btn) => {
     btn.addEventListener("click", function () {
       inventoryPopup(btn);
     });
@@ -128,20 +137,24 @@ let isHovering = false;
 let ListenersOn = true;
 
 function inventoryPopup(btn) {
+  console.log("RAN");
   if (!ListenersOn) {
     ListenersOn = true;
     isHovering = false;
     toggleListeners(checkForBtns());
+    console.log("OFF");
   }
 
   if (isHovering) {
     ListenersOn = false;
     toggleListeners(checkForBtns());
+    console.log("ON");
     return;
   }
 
   if (removeExistingInventoryPopups(btn)) return;
 
+  console.log("CLICKED");
   displayInv(btn);
   if (checkExistingInventoryPopups()) ListenersOn = false;
   toggleListeners(checkForBtns());
@@ -181,11 +194,6 @@ function displayInv(btn) {
       </div>
     </div>`,
   );
-
-  if (!ListenersOn) {
-    if (checkExistingInventoryPopups()) {
-    }
-  }
 }
 
 function checkExistingInventoryPopups() {
@@ -228,4 +236,5 @@ function hoverInvDisplay(e) {
   displayInv(btn);
 }
 
+renderFactory(factories.BlastFurnace);
 renderFactory(factories.BOF);
