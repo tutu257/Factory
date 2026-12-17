@@ -35,6 +35,11 @@ body {
   flex-direction: row;
 }
 
+.factories {
+  display: flex;
+  flex-direction: row;
+}
+
 .factoryHolder {
   display: flex;
   flex-direction: column;

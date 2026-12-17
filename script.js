@@ -2,6 +2,7 @@ const itemProperties = ["isSmeltable", "isFuel"];
 const factoryItemBtn = document.querySelectorAll(".itemBtn2");
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
 const mainInv = document.querySelector(".inv");
+const factoryHolder = document.querySelector(".factoryHolder");
 
 class Item {
   constructor(name, quantity, isSmeltable, isFuel) {
@@ -49,10 +50,11 @@ const factories = {
 
 function renderFactory(factory) {
   let test = "";
+  let topTitle = "";
 
   for (const [key, value] of Object.entries(factory)) {
     if (key === "name" && value !== "") {
-      test += `<h2 class="h2text">${value}</h2>`;
+      topTitle += `<h2 class="h2text">${value}</h2>`;
       continue;
     }
     if (key === "input" && value !== "") {
@@ -63,7 +65,40 @@ function renderFactory(factory) {
         </div>`;
       continue;
     }
+    if (key === "fuel" && value !== "") {
+      test += `<div class="itemHolder">
+          <p class="text3">Fuel</p>
+          <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
+          <p class="text2">0</p>
+        </div>`;
+      continue;
+    }
+    if (key === "inputProperty" && value !== "") {
+      test = test.replace(
+        `${factoryNumberTag}`,
+        `${factoryNumberTag} ${value}`,
+      );
+      continue;
+    }
+    if (key === "output" && value !== "") {
+      test += `        <p class="text1">>>>>></p>
+        <div class="itemHolder">
+          <p class="text3">Output</p>
+          <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
+          <p class="text2">0</p>
+        </div>`;
+      continue;
+    }
   }
+
+  factoryHolder.insertAdjacentHTML(
+    "afterbegin",
+    `${topTitle}
+     <div class="factoryInside">
+     ${test}
+    </div>`,
+  );
+
   factoryNumberTag++;
 }
 
@@ -185,3 +220,4 @@ function hoverInvDisplay(e) {
 }
 
 toggleListeners();
+renderFactory(factories.BOF);
