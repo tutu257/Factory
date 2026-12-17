@@ -1,5 +1,4 @@
 const itemProperties = ["isSmeltable", "isFuel"];
-const factoryItemBtn = document.querySelectorAll(".itemBtn2");
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
 const mainInv = document.querySelector(".inv");
 const factoryHolder = document.querySelector(".factoryHolder");
@@ -100,6 +99,22 @@ function renderFactory(factory) {
   );
 
   factoryNumberTag++;
+  btnsEventListeners();
+}
+
+function checkForBtns() {
+  const btns = document.querySelectorAll(".itemBtn2");
+  return btns;
+}
+
+function btnsEventListeners() {
+  checkForBtns().forEach((btn) => {
+    btn.addEventListener("click", function () {
+      inventoryPopup(btn);
+    });
+  });
+
+  toggleListeners(checkForBtns());
 }
 
 function runFactory() {
@@ -112,22 +127,16 @@ function addItemsToFactory() {}
 let isHovering = false;
 let ListenersOn = true;
 
-factoryItemBtn.forEach((btn) => {
-  btn.addEventListener("click", function (e) {
-    inventoryPopup(btn);
-  });
-});
-
 function inventoryPopup(btn) {
   if (!ListenersOn) {
     ListenersOn = true;
     isHovering = false;
-    toggleListeners();
+    toggleListeners(checkForBtns());
   }
 
   if (isHovering) {
     ListenersOn = false;
-    toggleListeners();
+    toggleListeners(checkForBtns());
     return;
   }
 
@@ -135,7 +144,7 @@ function inventoryPopup(btn) {
 
   displayInv(btn);
   if (checkExistingInventoryPopups()) ListenersOn = false;
-  toggleListeners();
+  toggleListeners(checkForBtns());
 }
 
 function removeExistingInventoryPopups(btn) {
@@ -189,8 +198,8 @@ function checkExistingInventoryPopups() {
   return false;
 }
 
-function toggleListeners() {
-  factoryItemBtn.forEach((btn) => {
+function toggleListeners(btns) {
+  btns.forEach((btn) => {
     if (ListenersOn) {
       btn.addEventListener("mouseover", mouseOver);
       btn.addEventListener("mouseout", mouseOut);
@@ -219,5 +228,4 @@ function hoverInvDisplay(e) {
   displayInv(btn);
 }
 
-toggleListeners();
 renderFactory(factories.BOF);
