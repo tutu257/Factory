@@ -8,9 +8,8 @@ Make a GitHub repository for it that uses GIT (DONE)
 
 Make an inventory that holds everything the user has. (ALMOST DONE, STILL NEEDS TO ALSO HOLD THE FACTORIES)
 
-Finish renderFactory function, that takes all the data from the new Factory(), and builds its card in the HTML. (BASICALLY DONE)
+Finish renderFactory function, that takes all the data from the new Factory(), and builds its card in the HTML. (DONE)
 
- - Make so that the Factory constructor input option is actually an array called inputs, so it can hold multiple inputs.
-  - Update renderFactory to align with the changes in the Factory constructor
+The item that this specific button in the factory takes, should be highlighted in the invPopup it opens (even in the hover invPopup).
 
-Make a runFactoryBtn, that points to the factory it's in, and calls for the runFactory function. Also finish the runFactory function, that asks for everything "inside the factory", and checks if it runs or no.
+Implement the runFactory function.
