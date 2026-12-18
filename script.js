@@ -1,4 +1,3 @@
-
 const itemProperties = ["isSmeltable", "isFuel"];
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
 const mainInv = document.querySelector(".inv");
@@ -102,12 +101,12 @@ function renderFactory(factory) {
     }
     if (key === "fuel" && value.length !== 0) {
       value.forEach((element) => {
-      test += `<div class="itemHolder">
+        test += `<div class="itemHolder">
           <p class="text3">Fuel</p>
           <button class="itemBtn2 ${factoryNumberTag} ${key} ${element}"></button>
           <p class="text2">0</p>
         </div>`;
-      })
+      });
       isFuel = true;
 
       continue;
@@ -245,7 +244,7 @@ function displayInv(btn) {
   btn.insertAdjacentHTML(
     "beforeBegin",
     `<div class="popupInv">
-      <h2 class="h2text">Inventory</h2>
+      <h2 class="h2text">INVENTORY</h2>
       <div class="invElements">
         ${invSetup}
       </div>

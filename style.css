@@ -2,12 +2,21 @@ body {
   background-color: black;
 }
 
+.menu {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 20px;
+  margin: 20px;
+}
+
 .inv {
   border: 0.8rem solid;
-  border-color: rgb(146, 146, 146);
+  border: 0.2rem solid;
+  border-color: #d6d6d6 rgb(83, 83, 83) rgb(65, 65, 65) #b3b3b3;
   outline: solid 0.4rem rgb(133, 133, 133);
   width: fit-content;
-  background-color: #a8a8a8;
+  background-color: #c5c5c5;
   min-width: 400px;
   padding: 20px;
   margin: 20px;
@@ -21,10 +30,11 @@ body {
   border: 0.8rem solid;
   height: 200px;
   overflow-y: auto;
-  border-color: rgb(146, 146, 146);
+  border: 0.2rem solid;
+  border-color: #d6d6d6 rgb(83, 83, 83) rgb(65, 65, 65) #b3b3b3;
   outline: solid 0.4rem rgb(133, 133, 133);
   width: fit-content;
-  background-color: #a8a8a8;
+  background-color: #c5c5c5;
   min-width: 400px;
   padding: 20px;
   margin: 20px;
@@ -35,6 +45,26 @@ body {
   flex-direction: row;
 }
 
+.invBtn {
+  font-family: monospace;
+  font-weight: bold;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  color: rgb(121, 121, 121);
+  background-color: #d8d8d8;
+  border-color: #d6d6d6 rgb(172, 172, 172) rgb(167, 167, 167) #d1d1d1;
+  outline: solid 0.4rem rgb(133, 133, 133);
+}
+
+.invBtn:hover {
+  background-color: rgb(233, 233, 233);
+}
+
+.invBtn:active {
+  background-color: rgb(247, 247, 247);
+}
+
 .factories {
   display: flex;
   flex-direction: row;
@@ -43,11 +73,11 @@ body {
 .factoryHolder {
   display: flex;
   flex-direction: column;
-  border: 0.8rem solid;
-  border-color: rgb(146, 146, 146);
+  border: 0.2rem solid;
+  border-color: #d6d6d6 rgb(83, 83, 83) rgb(65, 65, 65) #b3b3b3;
   outline: solid 0.4rem rgb(133, 133, 133);
   width: fit-content;
-  background-color: #a8a8a8;
+  background-color: #c5c5c5;
   padding: 20px;
   margin: 20px;
 }
@@ -78,15 +108,16 @@ body {
 
 .itemBtn {
   font-family: monospace;
-  color: #4d4d4d;
-  background-color: #d4d4d4;
+  font-weight: bold;
+  color: rgb(121, 121, 121);
+  background-color: #d8d8d8;
+  border-color: #d6d6d6 rgb(172, 172, 172) rgb(167, 167, 167) #d1d1d1;
+  outline: solid 0.4rem rgb(133, 133, 133);
   width: 100px;
   height: 100px;
-  margin-right: 10px;
+  margin-right: 20px;
   margin-bottom: 10px;
   font-size: 2rem;
-  border: 0.2rem solid rgb(66, 66, 66);
-  border-radius: 20%;
 }
 
 .itemBtn:hover {
@@ -99,16 +130,16 @@ body {
 
 .itemBtn2 {
   font-family: monospace;
-  color: #4d4d4d;
-  background-color: #d4d4d4;
+  color: rgb(121, 121, 121);
+  background-color: #d8d8d8;
+  border-color: #d6d6d6 rgb(172, 172, 172) rgb(167, 167, 167) #d1d1d1;
+  outline: solid 0.4rem rgb(133, 133, 133);
   width: 100px;
   height: 100px;
   margin-top: 15px;
-  margin-right: 10px;
+  margin-right: 20px;
   margin-bottom: 10px;
   font-size: 2rem;
-  border: 0.2rem solid rgb(66, 66, 66);
-  border-radius: 20%;
 }
 
 .itemBtn2:hover {
@@ -120,7 +151,7 @@ body {
 }
 
 .text1 {
-  margin-right: 10px;
+  margin-right: 20px;
   font-size: 2rem;
   font-weight: bold;
   background: -webkit-linear-gradient(#fafc82, #db8f00, #ff8800);
@@ -153,10 +184,10 @@ body {
 
 .text3 {
   line-height: 0;
-  color: rgb(87, 87, 87);
+  color: rgb(139, 139, 139);
   font-size: 1.5rem;
   position: absolute;
-  bottom: 100px;
+  bottom: 108px;
   font-family: Arial, Helvetica, sans-serif;
   font-style: italic;
 }
