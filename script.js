@@ -1,3 +1,4 @@
+
 const itemProperties = ["isSmeltable", "isFuel"];
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
 const mainInv = document.querySelector(".inv");
@@ -28,49 +29,91 @@ playerInv.PersonalIronOre.quantity = 20;
 playerInv.PersonalCoke.quantity = 20;
 
 class Factory {
-  constructor(name, fuel, inputProperty, input, output, requiredFuel, ratio) {
-    //If the factory doesn't have an specific property, just declare with ""
+  constructor(
+    name = "",
+    fuel = [],
+    inputProperty = "",
+    input = [],
+    output = [],
+    requiredFuel = "",
+    ratio = "",
+  ) {
     this.name = name;
     this.fuel = fuel;
     this.inputProperty = inputProperty;
     this.input = input;
     this.output = output;
-    this.requiredFuel = requiredFuel; //If theres an input of 4 IronOres(input), and it needs 1 Coke(fuel), then "1/4" requiredFuel
-    this.ratio = ratio; //Input to output ratio. If 4 IronOres(input), and it outputs 1 PigIron(output), then "4/1" ratio
+    this.requiredFuel = requiredFuel;
+    this.ratio = ratio;
   }
 }
 
 let factoryNumberTag = 0;
 
 const factories = {
-  BlastFurnace: new Factory("BlastFurnace", "Coke", "isSmeltable"),
-  BOF: new Factory("BOF", "Oxygen", "", "PigIron", "Steel", "1/1", "1/0.94"),
+  BlastFurnace: new Factory("BlastFurnace", ["Coke"], "isSmeltable", "", ""),
+  BOF: new Factory(
+    "BOF",
+    ["Oxygen"],
+    "",
+    ["PigIron"],
+    ["Steel"],
+    "1/1",
+    "1/0.94",
+  ),
+  IDK: new Factory(
+    "IDK",
+    ["Oxygen"],
+    "",
+    "",
+    ["Steel", "PigIron"],
+    "1/1",
+    "1/0.94",
+  ),
 };
 
 function renderFactory(factory) {
   let test = "";
   let topTitle = "";
+  let isFuel = false;
+  let isRequiredFuel = false;
 
   for (const [key, value] of Object.entries(factory)) {
     if (key === "name" && value !== "") {
       topTitle += `<h2 class="h2text">${value}</h2>`;
       continue;
     }
-    if (key === "input" && value !== "") {
-      test += `<div class="itemHolder">
-          <p class="text3">Input</p>
-          <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
-          <p class="text2">0</p>
-        </div>`;
+    if (key === "input" && value.length !== 0) {
+      value.forEach((element) => {
+        test += `<div class="itemHolder">
+            <p class="text3">Input</p>
+            <button class="itemBtn2 ${factoryNumberTag} ${key} ${element}"></button>
+            <p class="text2">0</p>
+          </div>`;
+      });
       continue;
     }
-    if (key === "fuel" && value !== "") {
+    if (key === "input" && value.length === 0) {
+      test += `<div class="itemHolder">
+            <p class="text3">Input</p>
+            <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
+            <p class="text2">0</p>
+          </div>`;
+    }
+    if (key === "fuel" && value.length !== 0) {
+      value.forEach((element) => {
       test += `<div class="itemHolder">
           <p class="text3">Fuel</p>
-          <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
+          <button class="itemBtn2 ${factoryNumberTag} ${key} ${element}"></button>
           <p class="text2">0</p>
         </div>`;
+      })
+      isFuel = true;
+
       continue;
+    }
+    if (isFuel === true && key === "requiredFuel" && value !== "") {
+      isRequiredFuel = true;
     }
     if (key === "inputProperty" && value !== "") {
       test = test.replace(
@@ -79,15 +122,29 @@ function renderFactory(factory) {
       );
       continue;
     }
-    if (key === "output" && value !== "") {
-      test += `        <p class="text1">>>>>></p>
-        <div class="itemHolder">
+    if (key === "output" && value.length !== 0) {
+      test += `<p class="text1">>>>>></p>`;
+      value.forEach((element) => {
+        test += `<div class="itemHolder">
+          <p class="text3">Output</p>
+          <button class="itemBtn2 ${factoryNumberTag} ${key} ${element}"></button>
+          <p class="text2">0</p>
+        </div>`;
+      });
+      continue;
+    }
+    if (key === "output" && value.length === 0) {
+      test += `<p class="text1">>>>>></p>;
+       <div class="itemHolder">
           <p class="text3">Output</p>
           <button class="itemBtn2 ${factoryNumberTag} ${key}"></button>
           <p class="text2">0</p>
         </div>`;
-      continue;
     }
+  }
+
+  if (isRequiredFuel === false) {
+    return;
   }
 
   factoriesHolder.insertAdjacentHTML(
@@ -106,7 +163,7 @@ function renderFactory(factory) {
 
 function checkForLocalBtns() {
   const btns = document.querySelectorAll(
-    `[class~="${factoryNumberTag}"].itemBtn2`
+    `[class~="${factoryNumberTag}"].itemBtn2`,
   );
   return btns;
 }
@@ -238,3 +295,4 @@ function hoverInvDisplay(e) {
 
 renderFactory(factories.BlastFurnace);
 renderFactory(factories.BOF);
+renderFactory(factories.IDK);
