@@ -11,15 +11,20 @@ body {
 }
 
 .inv {
+  position: fixed;
+  top: clamp(60px, 2vh, 20px);
+  right: clamp(60px, 2vw, 45px);
+  padding: clamp(8px, 1vw, 14px);
+  z-index: 1000;
   border: 0.8rem solid;
   border: 0.2rem solid;
   border-color: #d6d6d6 rgb(83, 83, 83) rgb(65, 65, 65) #b3b3b3;
   outline: solid 0.4rem rgb(133, 133, 133);
-  width: fit-content;
   background-color: #c5c5c5;
-  min-width: 400px;
+  max-width: 350px;
   padding: 20px;
   margin: 20px;
+  overflow-y: auto;
 }
 
 .popupInv {
@@ -46,6 +51,14 @@ body {
 }
 
 .invBtn {
+  position: fixed;
+  top: clamp(40px, 2vh, 20px);
+  right: clamp(10px, 2vw, 45px);
+  padding: clamp(8px, 1vw, 14px);
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   font-family: monospace;
   font-weight: bold;
   width: 50px;
@@ -195,3 +208,26 @@ body {
 .itemHolder {
   position: relative;
 }
+
+/* .overlay {
+  width: 100vh;
+  height: 100vh;
+  background-color: rgb(0, 0, 0);
+}
+
+@keyframes blink {
+  0% {
+    opacity: 0.8;
+  }
+
+  50% {
+    opacity: 0.2;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+.active {
+  animation: blink 0.5s ease-in infinite;
+} */

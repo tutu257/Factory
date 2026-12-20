@@ -2,6 +2,8 @@ const itemProperties = ["isSmeltable", "isFuel"];
 const factoryItemHolder = document.querySelectorAll(".itemHolder");
 const mainInv = document.querySelector(".inv");
 const factoriesHolder = document.querySelector(".factories");
+const menu = document.querySelector(".menu");
+const invBtn = document.querySelector(".invBtn");
 
 class Item {
   constructor(name, quantity, isSmeltable, isFuel) {
@@ -18,15 +20,6 @@ const items = {
   Coke: new Item("Coke", "0", "False", "True"),
 };
 
-let playerInv = {
-  PersonalIronOre: { ...items.IronOre },
-  PersonalPigIron: { ...items.PigIron },
-  PersonalCoke: { ...items.Coke },
-};
-
-playerInv.PersonalIronOre.quantity = 20;
-playerInv.PersonalCoke.quantity = 20;
-
 class Factory {
   constructor(
     name = "",
@@ -36,6 +29,7 @@ class Factory {
     output = [],
     requiredFuel = "",
     ratio = "",
+    facQuantity = 0,
   ) {
     this.name = name;
     this.fuel = fuel;
@@ -44,13 +38,22 @@ class Factory {
     this.output = output;
     this.requiredFuel = requiredFuel;
     this.ratio = ratio;
+    this.facQuantity = 0;
   }
 }
 
 let factoryNumberTag = 0;
 
 const factories = {
-  BlastFurnace: new Factory("BlastFurnace", ["Coke"], "isSmeltable", "", ""),
+  BlastFurnace: new Factory(
+    "Blast Furnace",
+    ["Coke"],
+    "isSmeltable",
+    "",
+    "",
+    "1/1",
+    "1/1",
+  ),
   BOF: new Factory(
     "BOF",
     ["Oxygen"],
@@ -60,16 +63,73 @@ const factories = {
     "1/1",
     "1/0.94",
   ),
-  IDK: new Factory(
-    "IDK",
-    ["Oxygen"],
-    "",
-    "",
-    ["Steel", "PigIron"],
-    "1/1",
-    "1/0.94",
-  ),
 };
+
+let playerInv = {
+  factoriesInv: {
+    PersonBlastFurnace: { ...factories.BlastFurnace },
+    PersonalBOF: { ...factories.BOF },
+  },
+  itemsInv: {
+    PersonalIronOre: { ...items.IronOre },
+    PersonalPigIron: { ...items.PigIron },
+    PersonalCoke: { ...items.Coke },
+  },
+};
+
+playerInv.itemsInv.PersonalIronOre.quantity = 20;
+playerInv.itemsInv.PersonalCoke.quantity = 20;
+
+let isInvtoggled = false;
+
+invBtn.addEventListener("click", () => {
+  toggleInv();
+});
+
+function toggleInv() {
+  let invSetup = "";
+
+  if (!isInvtoggled) {
+    for (const [key, value] of Object.entries(playerInv.itemsInv)) {
+      if (data.quantity === "0") {
+        continue;
+      }
+      console.log(key);
+      console.log(value);
+
+      invSetup += `<div class="itemHolder">
+      <button class="itemBtn">${value.name}</button>
+      <p class="text2">${value.quantity}</p>
+    </div>`;
+    }
+
+    for (const data of Object.values(playerInv.factoriesInv)) {
+      if (data.facQuantity === 0) {
+        continue;
+      }
+
+      invSetup += `<div class="itemHolder">
+      <button class="itemBtn">${data.name}</button>
+      <p class="text2">${data.facQuantity}</p>
+    </div>`;
+    }
+
+    menu.insertAdjacentHTML(
+      "afterbegin",
+      `<div class="inv">
+        <h2 class="h2text">INVENTORY</h2>
+        <div class="invElements">
+          ${invSetup}
+        </div>
+      </div>`,
+    );
+    isInvtoggled = true;
+  } else {
+    document.querySelector(".inv")?.remove();
+    isInvtoggled = false;
+    console.log(isInvtoggled);
+  }
+}
 
 function renderFactory(factory) {
   let test = "";
@@ -193,7 +253,6 @@ let isHovering = false;
 let ListenersOn = true;
 
 function inventoryPopup(btn) {
-  console.log("RAN");
   if (!ListenersOn) {
     ListenersOn = true;
     isHovering = false;
@@ -204,13 +263,11 @@ function inventoryPopup(btn) {
   if (isHovering) {
     ListenersOn = false;
     toggleListeners(checkForBtns());
-    console.log("ON");
     return;
   }
 
   if (removeExistingInventoryPopups(btn)) return;
 
-  console.log("CLICKED");
   displayInv(btn);
   if (checkExistingInventoryPopups()) ListenersOn = false;
   toggleListeners(checkForBtns());
@@ -229,11 +286,34 @@ function removeExistingInventoryPopups(btn) {
 }
 
 function displayInv(btn) {
+  let btnClassList = btn.classList;
+  let blabla = true;
+
   let invSetup = "";
-  for (const data of Object.values(playerInv)) {
+  for (const data of Object.values(playerInv.itemsInv)) {
+    /* if (blabla) {
+      console.log({
+        classes: [...btn.classList],
+        selectedClass: btnClassList[3],
+        itemName: data.name,
+        match: data.name === btnClassList[3],
+      });
+      blabla = false;
+
+    } */
+
     if (data.quantity === "0") {
       continue;
     }
+    /*     if (data.name === btnClassList[3]) {
+      invSetup += `<div class="overlay"> </div>
+      <div class="itemHolder">
+      <button class="itemBtn">${data.name}</button>
+      <p class="text2">${data.quantity}</p>
+    </div>`;
+      console.log("ACTIVE!");
+      continue;
+    } */
 
     invSetup += `<div class="itemHolder">
       <button class="itemBtn">${data.name}</button>
@@ -294,4 +374,3 @@ function hoverInvDisplay(e) {
 
 renderFactory(factories.BlastFurnace);
 renderFactory(factories.BOF);
-renderFactory(factories.IDK);

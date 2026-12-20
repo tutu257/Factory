@@ -1,14 +1,15 @@
 -- Rules
-* if something is done, it is marked with (DONE)
-* cannot go to the next task, until the previous one is marked with (DONE)
+* If something is done, it is marked with (DONE)
+* Cannot go to the next task, until the previous one is marked with (DONE)
 
 ----------
 
 Make a GitHub repository for it that uses GIT (DONE)
 
-Make an inventory that holds everything the user has. (ALMOST DONE, STILL NEEDS TO ALSO HOLD THE FACTORIES)
+Make an inventory that holds everything the user has. (DONE)
 
-Finish renderFactory function, that takes all the data from the new Factory(), and builds its card in the HTML. (DONE)
+Finish renderFactory function, that takes all the data from the new Factory(), and builds its card in the HTML. (ALMOST DONE)
+ - Make a variable in the constructor for one button that handles multiple different input. Like, for example, this takes oxygen or iron as input. Then update factoryRenderer to work with it.
 
 The item that this specific button in the factory takes, should be highlighted in the invPopup it opens (even in the hover invPopup).
 
