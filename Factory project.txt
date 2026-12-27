@@ -9,7 +9,8 @@ Make a GitHub repository for it that uses GIT (DONE)
 Make an inventory that holds everything the user has. (DONE)
 
 Finish renderFactory function, that takes all the data from the new Factory(), and builds its card in the HTML. (ALMOST DONE)
- - Make a variable in the constructor for one button that handles multiple different input. Like, for example, this takes oxygen or iron as input. Then update factoryRenderer to work with it.
+ - Make input arguments in constructor arrays inside the input array, so it handles one input BTN that takes multiple inputs.
+   Like, for example, this takes oxygen or iron as input. Then update factoryRenderer to work with it.
 
 The item that this specific button in the factory takes, should be highlighted in the invPopup it opens (even in the hover invPopup).
 
