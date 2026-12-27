@@ -58,7 +58,7 @@ const factories = {
     "BOF",
     ["Oxygen"],
     "",
-    ["PigIron"],
+    [["PigIron"]],
     ["Steel"],
     "1/1",
     "1/0.94",
@@ -90,16 +90,14 @@ function toggleInv() {
   let invSetup = "";
 
   if (!isInvtoggled) {
-    for (const [key, value] of Object.entries(playerInv.itemsInv)) {
+    for (const data of Object.values(playerInv.itemsInv)) {
       if (data.quantity === "0") {
         continue;
       }
-      console.log(key);
-      console.log(value);
 
       invSetup += `<div class="itemHolder">
-      <button class="itemBtn">${value.name}</button>
-      <p class="text2">${value.quantity}</p>
+      <button class="itemBtn">${data.name}</button>
+      <p class="text2">${data.quantity}</p>
     </div>`;
     }
 
@@ -143,12 +141,24 @@ function renderFactory(factory) {
       continue;
     }
     if (key === "input" && value.length !== 0) {
+      let holder = "";
       value.forEach((element) => {
-        test += `<div class="itemHolder">
-            <p class="text3">Input</p>
-            <button class="itemBtn2 ${factoryNumberTag} ${key} ${element}"></button>
-            <p class="text2">0</p>
-          </div>`;
+        if (element.length !== 0) {
+          element.forEach((nestedElement) => {
+            if (holder === "") {
+              holder += nestedElement;
+            } else {
+              holder += " ";
+              holder += nestedElement;
+            }
+          });
+          test += `<div class="itemHolder">
+              <p class="text3">Input</p>
+              <button class="itemBtn2 ${factoryNumberTag} ${key} ${holder}"></button>
+              <p class="text2">0</p>
+            </div>`;
+          holder = "";
+        }
       });
       continue;
     }
@@ -257,7 +267,6 @@ function inventoryPopup(btn) {
     ListenersOn = true;
     isHovering = false;
     toggleListeners(checkForBtns());
-    console.log("OFF");
   }
 
   if (isHovering) {
