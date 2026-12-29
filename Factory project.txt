@@ -4,12 +4,8 @@
 
 ----------
 
-Make a GitHub repository for it that uses GIT (DONE)
-
-Make an inventory that holds everything the user has. (DONE)
-
-Finish renderFactory function, that takes all the data from the new Factory(), and builds its card in the HTML. (DONE)
-
 The item that this specific button in the factory takes, should be highlighted in the invPopup it opens (even in the hover invPopup).
 
 Implement the runFactory function.
+
+Create an API for the inv, and have a database for it. When done with this last task, go to issues in the GitHub page.
